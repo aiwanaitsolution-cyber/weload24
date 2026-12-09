@@ -1,0 +1,17 @@
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/.env
+**/.env.*
+!**/.env.example
+infra/minio-data/
+**/__pycache__/
+*.py[cod]
+*.apk
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/out/
+/.playwright-mcp/
+*.log

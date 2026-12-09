@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;color:#10335f}::selection{background:#ffceaa}input,select,textarea{outline-color:#ff741c}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Glass hero cards use a custom opacity value while keeping the artwork visible. */
+.bg-white\/68{max-width:32rem;background-color:rgba(255,255,255,.42);backdrop-filter:blur(10px)}
+img[aria-hidden="true"]{object-fit:contain!important;object-position:center!important;background:#fff5e9}
+section.bg-cream>img{object-fit:contain!important;object-position:center!important;background:#fff7ee}
+@media (min-width:768px){.bg-white\/68{max-width:42rem}img[aria-hidden="true"]{object-fit:cover!important}section.bg-cream>img{object-fit:cover!important;object-position:right center!important}}

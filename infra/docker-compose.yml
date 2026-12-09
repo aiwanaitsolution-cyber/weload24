@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: weload24
+      MYSQL_USER: weload24
+      MYSQL_PASSWORD: weload24
+      MYSQL_ROOT_PASSWORD: root
+    ports: ["3306:3306"]
+    volumes: [weload24_mysql:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  s3:
+    image: adobe/s3mock:3.11.0
+    environment:
+      initialBuckets: weload24-private
+      root: /s3mockroot
+      retainFilesOnExit: "true"
+      COM_ADOBE_TESTING_S3MOCK_SERVER_PORT: 9090
+    ports: ["9000:9090"]
+    volumes: [./minio-data/s3mockroot:/s3mockroot]
+volumes:
+  weload24_mysql:
