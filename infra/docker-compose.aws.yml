@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: ../backend
+    env_file:
+      - ../backend/.env
+    ports:
+      - "80:8000"
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_started
+
+  worker:
+    build:
+      context: ../backend
+    env_file:
+      - ../backend/.env
+    command: celery -A app.worker.celery_app worker --loglevel=info --concurrency=1
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_started
+
+  beat:
+    build:
+      context: ../backend
+    env_file:
+      - ../backend/.env
+    command: celery -A app.worker.celery_app beat --loglevel=info
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

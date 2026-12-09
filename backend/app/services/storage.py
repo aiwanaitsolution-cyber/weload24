@@ -15,16 +15,20 @@ class StorageError(RuntimeError):
 
 def _client():
     settings = get_settings()
-    if not settings.s3_access_key or not settings.s3_secret_key:
-        raise StorageError("Private object storage is not configured")
-    return boto3.client(
-        "s3",
-        endpoint_url=settings.s3_endpoint_url,
-        region_name=settings.s3_region,
-        aws_access_key_id=settings.s3_access_key,
-        aws_secret_access_key=settings.s3_secret_key,
-        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
-    )
+    client_kwargs = {
+        "endpoint_url": settings.s3_endpoint_url,
+        "region_name": settings.s3_region,
+        "config": Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+    }
+    # Local development can use explicit S3-compatible credentials. In AWS,
+    # boto3 uses the EC2 instance role automatically, so no static keys are
+    # required in production.
+    if settings.s3_access_key and settings.s3_secret_key:
+        client_kwargs.update(
+            aws_access_key_id=settings.s3_access_key,
+            aws_secret_access_key=settings.s3_secret_key,
+        )
+    return boto3.client("s3", **client_kwargs)
 
 
 def create_upload_url(user_id: str, document_type: str, mime_type: str) -> tuple[str, str]:
